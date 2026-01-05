@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#2563eb">
+    <meta name="description" content="คู่มือดูแลมือถือและบริการซ่อม M4T Mobile">
+    <title>M4T Mobile Care</title>
+    <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiTTRUIE1vYmlsZSBDYXJlIiwic2hvcnRfbmFtZSI6Ik00VCBDYXJlIiwic3RhcnRfdXJsIjoiLyIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiYmFja2dyb3VuZF9jb2xvciI6IiNmZmZmZmYiLCJ0aGVtZV9jb2xvciI6IiMyNTYzZWIiLCJpY29ucyI6W3sic3JjIjoiaHR0cHM6Ly9pLnBvc3RpbWcuY2MvQ3gwNTQ0TUsvU2NyZWVuc2hvdC0yMDI2MDEwNC0yMTU2NTUtMi5qcGciLCJzaXplcyI6IjUxMng1MTIiLCJ0eXBlIjoiaW1hZ2UvanBlZyJ9XX0=">
+    <link rel="apple-touch-icon" href="https://i.postimg.cc/Cx0544MK/Screenshot-20260104-215655-2.jpg">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 10px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            padding: 20px;
+            text-align: center;
+            color: white;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 12px;
+            border: 3px solid white;
+            object-fit: cover;
+        }
+        
+        h1 {
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+        
+        .subtitle {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+        
+        .lang-switch {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 12px;
+        }
+        
+        .lang-btn {
+            padding: 6px 16px;
+            border: 1px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .lang-btn.active {
+            background: white;
+            color: #2563eb;
+        }
+        
+        .content {
+            padding: 20px;
+        }
+        
+        .section {
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2563eb;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .tips-grid {
+            display: grid;
+            gap: 10px;
+        }
+        
+        .tip-card {
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 10px;
+            border-left: 3px solid #2563eb;
+        }
+        
+        .tip-title {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 4px;
+            color: #1e293b;
+        }
+        
+        .tip-text {
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.5;
+        }
+        
+        .contact-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            margin-bottom: 10px;
+            transition: transform 0.2s;
+        }
+        
+        .contact-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .whatsapp {
+            background: #25D366;
+            color: white;
+        }
+        
+        .facebook {
+            background: #1877F2;
+            color: white;
+        }
+        
+        .btn-icon {
+            font-size: 24px;
+        }
+        
+        .btn-text {
+            flex: 1;
+        }
+        
+        .btn-label {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+        
+        .btn-value {
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .share-box {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            padding: 16px;
+            border-radius: 10px;
+            text-align: center;
+            color: white;
+        }
+        
+        .share-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .share-desc {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-bottom: 12px;
+        }
+        
+        .share-btn {
+            background: white;
+            color: #f59e0b;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+        }
+        
+        .install-prompt {
+            background: #eff6ff;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            border: 1px dashed #2563eb;
+        }
+        
+        .install-text {
+            font-size: 13px;
+            color: #2563eb;
+            margin-bottom: 8px;
+        }
+        
+        .install-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 16px;
+            font-size: 11px;
+            color: #94a3b8;
+            border-top: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="https://i.postimg.cc/Cx0544MK/Screenshot-20260104-215655-2.jpg" alt="M4T Logo" class="logo">
+            <h1>M4T Mobile Care</h1>
+            <p class="subtitle" data-th="คู่มือดูแลมือถือครบวงจร" data-lo="ຄູ່ມືດູແລໂທລະສັບຄົບວົງຈອນ">คู่มือดูแลมือถือครบวงจร</p>
+            <div class="lang-switch">
+                <button class="lang-btn active" onclick="setLang('th')">ไทย</button>
+                <button class="lang-btn" onclick="setLang('lo')">ລາວ</button>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div id="installPrompt" class="install-prompt hidden">
+                <div class="install-text" data-th="ติดตั้งแอพลงหน้าจอหลัก" data-lo="ຕິດຕັ້ງແອັບໃສ່ໜ້າຈໍຫຼັກ">ติดตั้งแอพลงหน้าจอหลัก</div>
+                <button class="install-btn" onclick="installApp()" data-th="ติดตั้งเลย" data-lo="ຕິດຕັ້ງເລີຍ">ติดตั้งเลย</button>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">
+                    <span>📱</span>
+                    <span data-th="คู่มือดูแลมือถือ" data-lo="ຄູ່ມືດູແລໂທລະສັບ">คู่มือดูแลมือถือ</span>
+                </div>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <div class="tip-title" data-th="🔋 ดูแลแบตเตอรี่" data-lo="🔋 ດູແລແບັດເຕີຣີ">🔋 ดูแลแบตเตอรี่</div>
+                        <div class="tip-text" data-th="ชาร์จเมื่อแบตต่ำกว่า 20% อย่าปล่อยให้หมดเกินไป ถอดปลั๊กเมื่อเต็ม 100% หลีกเลี่ยงการชาร์จทิ้งไว้ข้าม คืน" data-lo="ສາກເມື່ອແບັດຕໍ່າກວ່າ 20% ຢ່າປ່ອຍໃຫ້ໝົດເກີນໄປ ຖອດສາຍເມື່ອເຕັມ 100% ຫຼີກລ້ຽງການສາກທິ້ງໄວ້ຂ້າມຄືນ">ชาร์จเมื่อแบตต่ำกว่า 20% อย่าปล่อยให้หมดเกินไป ถอดปลั๊กเมื่อเต็ม 100% หลีกเลี่ยงการชาร์จทิ้งไว้ข้ามคืน</div>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-title" data-th="🧹 ทำความสะอาด" data-lo="🧹 ທຳຄວາມສະອາດ">🧹 ทำความสะอาด</div>
+                        <div class="tip-text" data-th="เช็ดหน้าจอด้วยผ้าไมโครไฟเบอร์ ทำความสะอาดช่องชาร์จและลำโพงเบาๆ ด้วยแปรงอ่อน อย่าใช้น้ำยาแอลกอฮอล์มากเกินไป" data-lo="ເຊັດໜ້າຈໍດ້ວຍຜ້າໄມໂຄຣໄຟເບີ ທຳຄວາມສະອາດຊ່ອງສາກແລະລຳໂພງເບົາໆດ້ວຍແປງອ່ອນ ຢ່າໃຊ້ແອນກໍຮໍເກີນໄປ">เช็ดหน้าจอด้วยผ้าไมโครไฟเบอร์ ทำความสะอาดช่องชาร์จและลำโพงเบาๆ ด้วยแปรงอ่อน อย่าใช้น้ำยาแอลกอฮอล์มากเกินไป</div>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-title" data-th="🌡️ ควบคุมอุณหภูมิ" data-lo="🌡️ ຄວບຄຸມອຸນຫະພູມ">🌡️ ควบคุมอุณหภูมิ</div>
+                        <div class="tip-text" data-th="หลีกเลี่ยงแดดจัด อย่าทิ้งในรถในวันร้อน ถอดเคสเมื่อชาร์จหากร้อนเกินไป หยุดใช้งานชั่วคราวเมื่อเครื่องร้อนมาก" data-lo="ຫຼີກລ້ຽງແດດຈັດ ຢ່າທິ້ງໃນລົດໃນມື້ຮ້ອນ ຖອດເຄສເມື່ອສາກຖ້າຮ້ອນເກີນໄປ ຢຸດນຳໃຊ້ຊົ່ວຄາວເມື່ອເຄື່ອງຮ້ອນຫຼາຍ">หลีกเลี่ยงแดดจัด อย่าทิ้งในรถในวันร้อน ถอดเคสเมื่อชาร์จหากร้อนเกินไป หยุดใช้งานชั่วคราวเมื่อเครื่องร้อนมาก</div>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-title" data-th="💾 จัดการพื้นที่เก็บข้อมูล" data-lo="💾 ຈັດການພື້ນທີ່ເກັບຂໍ້ມູນ">💾 จัดการพื้นที่เก็บข้อมูล</div>
+                        <div class="tip-text" data-th="ลบแอพที่ไม่ใช้ ล้างแคชเป็นประจำ สำรองข้อมูลสำคัญไปคลาวด์ ใช้การ์ดความจำเสริมถ้าจำเป็น" data-lo="ລຶບແອັບທີ່ບໍ່ໃຊ້ ລ້າງແຄສເປັນປະຈຳ ສຳຮອງຂໍ້ມູນສຳຄັນໄປຄລາວ ໃຊ້ການ໌ດຄວາມຈຳເສີມຖ້າຈຳເປັນ">ลบแอพที่ไม่ใช้ ล้างแคชเป็นประจำ สำรองข้อมูลสำคัญไปคลาวด์ ใช้การ์ดความจำเสริมถ้าจำเป็น</div>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-title" data-th="🔒 รักษาความปลอดภัย" data-lo="🔒 ຮັກສາຄວາມປອດໄພ">🔒 รักษาความปลอดภัย</div>
+                        <div class="tip-text" data-th="ใช้รหัสผ่านหรือล็อกหน้าจอ อัพเดทระบบปฏิบัติการสม่ำเสมอ ระวังติดตั้งแอพจากแหล่งไม่น่าเชื่อถือ สำรองข้อมูลเป็นประจำ" data-lo="ໃຊ້ລະຫັດຜ່ານຫຼືລັອກໜ້າຈໍ ອັບເດດລະບົບປະຕິບັດການສະເໝີ ລະວັງຕິດຕັ້ງແອັບຈາກແຫຼ່ງບໍ່ໜ້າເຊື່ອຖື ສຳຮອງຂໍ້ມູນເປັນປະຈຳ">ใช้รหัสผ่านหรือล็อกหน้าจอ อัพเดทระบบปฏิบัติการสม่ำเสมอ ระวังติดตั้งแอพจากแหล่งไม่น่าเชื่อถือ สำรองข้อมูลเป็นประจำ</div>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-title" data-th="📵 ป้องกันการตก" data-lo="📵 ປ້ອງກັນການຕົກ">📵 ป้องกันการตก</div>
+                        <div class="tip-text" data-th="ใช้เคสและฟิล์มกันรอยที่มีคุณภาพ หลีกเลี่ยงใช้งานขณะเดิน ระวังไม่วางที่ขอบโต๊ะ ใช้สายสะพายคอถ้าจำเป็น" data-lo="ໃຊ້ເຄສແລະຟີມກັນຮອຍທີ່ມີຄຸນນະພາບ ຫຼີກລ້ຽງການໃຊ້ຂະນະເດີນ ລະວັງບໍ່ວາງທີ່ຂອບໂຕະ ໃຊ້ສາຍສະພາຍຄໍຖ້າຈຳເປັນ">ใช้เคสและฟิล์มกันรอยที่มีคุณภาพ หลีกเลี่ยงใช้งานขณะเดิน ระวังไม่วางที่ขอบโต๊ะ ใช้สายสะพายคอถ้าจำเป็น</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">
+                    <span>📞</span>
+                    <span data-th="ติดต่อร้าน M4T Mobile" data-lo="ຕິດຕໍ່ຮ້ານ M4T Mobile">ติดต่อร้าน M4T Mobile</span>
+                </div>
+                
+                <a href="https://wa.me/02097870611" class="contact-btn whatsapp">
+                    <div class="btn-icon">💬</div>
+                    <div class="btn-text">
+                        <div class="btn-label">WhatsApp</div>
+                        <div class="btn-value">020-9787-0611</div>
+                    </div>
+                    <div>→</div>
+                </a>
+                
+                <a href="https://www.facebook.com/share/1A98fx9Z9u/" class="contact-btn facebook">
+                    <div class="btn-icon">👍</div>
+                    <div class="btn-text">
+                        <div class="btn-label">Facebook</div>
+                        <div class="btn-value">M4T Mobile</div>
+                    </div>
+                    <div>→</div>
+                </a>
+            </div>
+            
+            <div class="section">
+                <div class="share-box">
+                    <div class="share-title" data-th="🎁 แชร์รับคูปอง!" data-lo="🎁 ແຊຣ໌ຮັບຄູປອງ!">🎁 แชร์รับคูปอง!</div>
+                    <div class="share-desc" data-th="แนะนำแอพนี้ให้เพื่อนๆ เพื่อรับส่วนลดพิเศษจากร้าน M4T Mobile" data-lo="ແນະນຳແອັບນີ້ໃຫ້ໝູ່ເພື່ອຮັບສ່ວນຫຼຸດພິເສດຈາກຮ້ານ M4T Mobile">แนะนำแอพนี้ให้เพื่อนๆ เพื่อรับส่วนลดพิเศษจากร้าน M4T Mobile</div>
+                    <button class="share-btn" onclick="shareApp()" data-th="แชร์ตอนนี้" data-lo="ແຊຣ໌ດຽວນີ້">แชร์ตอนนี้</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div data-th="© 2026 M4T Mobile Care - ดูแลมือถือของคุณอย่างมืออาชีพ" data-lo="© 2026 M4T Mobile Care - ດູແລໂທລະສັບຂອງທ່ານຢ່າງມືອາຊີບ">© 2026 M4T Mobile Care - ดูแลมือถือของคุณอย่างมืออาชีพ</div>
+            <div data-th="ปลอดภัย • ไม่เก็บข้อมูล • ใช้งานฟรี" data-lo="ປອດໄພ • ບໍ່ເກັບຂໍ້ມູນ • ໃຊ້ງານຟຣີ">ปลอดภัย • ไม่เก็บข้อมูล • ใช้งานฟรี</div>
+        </div>
+    </div>
+
+    <script>
+        let deferredPrompt;
+        let currentLang = 'th';
+        
+        // PWA Install
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('installPrompt').classList.remove('hidden');
+        });
+        
+        function installApp() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        document.getElementById('installPrompt').classList.add('hidden');
+                    }
+                    deferredPrompt = null;
+                });
+            }
+        }
+        
+        // Language Switch
+        function setLang(lang) {
+            currentLang = lang;
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            document.querySelectorAll('[data-th]').forEach(el => {
+                const text = lang === 'th' ? el.getAttribute('data-th') : el.getAttribute('data-lo');
+                if (el.tagName === 'BUTTON' || el.tagName === 'DIV' || el.tagName === 'P' || el.tagName === 'SPAN') {
+                    el.textContent = text;
+                }
+            });
+        }
+        
+        // Share Function
+        function shareApp() {
+            const shareData = {
+                title: 'M4T Mobile Care',
+                text: currentLang === 'th' 
+                    ? 'แอพดูแลมือถือครบวงจร จาก M4T Mobile 📱✨' 
+                    : 'ແອັບດູແລໂທລະສັບຄົບວົງຈອນ ຈາກ M4T Mobile 📱✨',
+                url: window.location.href
+            };
+            
+            if (navigator.share) {
+                navigator.share(shareData).catch(() => {});
+            } else {
+                const msg = currentLang === 'th'
+                    ? 'คัดลอกลิงค์แล้ว! นำไปแชร์ให้เพื่อนเพื่อรับคูปอง'
+                    : 'ຄັດລອກລິ້ງແລ້ວ! ເອົາໄປແຊຣ໌ໃຫ້ໝູ່ເພື່ອຮັບຄູປອງ';
+                navigator.clipboard.writeText(window.location.href);
+                alert(msg);
+            }
+        }
+        
+        // Service Worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('data:text/javascript;base64,c2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZnVuY3Rpb24oZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbigndjEnKS50aGVuKGZ1bmN0aW9uKGNhY2hlKSB7CiAgICAgIHJldHVybiBjYWNoZS5hZGRBbGwoWycvJ10pOwogICAgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignZmV0Y2gnLCBmdW5jdGlvbihldmVudCkgewogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKGV2ZW50LnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24ocmVzcG9uc2UpIHsKICAgICAgcmV0dXJuIHJlc3BvbnNlIHx8IGZldGNoKGV2ZW50LnJlcXVlc3QpOwogICAgfSkKICApOwp9KTs=');
+        }
+    </script>
+</body>
+</html>
